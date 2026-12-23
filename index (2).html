@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول الأسبوع — Eng.Omar</title>
+<meta name="theme-color" content="#0e3b3a">
+<meta name="description" content="دروسك ومواعيدها ومذاكرة حواليها — يوم واحد على الشاشة.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جدول الأسبوع">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e3b3a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23e8c88a' text-anchor='middle'%3EEO%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#fbf8f2; --card:#ffffff; --ink:#1f2422; --ink2:#5c6663; --ink3:#8b938f;
+  --hair:#e9e2d5; --emerald:#0e4f4a; --emerald2:#14655d; --navy:#122740; --navy2:#0d1c2e;
+  --gold:#b0842f; --gold2:#e8c88a; --goldsoft:#fbf3e2;
+  --ar:#b07d2b; --en:#17756c; --hist:#2f5480; --prog:#6d4f96;
+  --shadow:0 6px 20px rgba(24,40,38,.07);
+  --r:16px;
+  --sans:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--page)}
+body{
+  margin:0 auto;max-width:640px;background:var(--page);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.75;
+  padding-bottom:36px;-webkit-text-size-adjust:100%;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+
+/* ---------- top progress hairline ---------- */
+#topbar{position:fixed;inset-inline:0;top:0;height:3px;background:transparent;z-index:50}
+#topbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .35s cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(155deg,#122740 0%,#0f3a3a 55%,#0e4f4a 100%);
+  border-bottom:5px solid var(--gold);
+  border-radius:0 0 26px 26px;
+  padding:20px 18px 16px;
+  box-shadow:0 10px 28px rgba(14,59,58,.22);
+}
+.hero::after{
+  content:"";position:absolute;inset-inline-start:-70px;top:-90px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(232,200,138,.16),transparent 65%);pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.sign{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700;letter-spacing:.02em;
+  color:#0d3b38;background:linear-gradient(160deg,#f8e6bd,#c9a25c);
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.sign-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.sign-txt b{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.sign-txt span{font-size:10.5px;color:#a9c7c3}
+.tz{
+  font-size:10px;font-weight:700;color:#cfe3df;border:1px solid rgba(207,227,223,.28);
+  border-radius:999px;padding:4px 9px;white-space:nowrap;flex:0 0 auto
+}
+.hero h1{font-size:26px;font-weight:700;line-height:1.3;margin:14px 0 2px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-date{font-size:12.5px;color:#b9d1cd;margin:0}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+  padding:4px;border-radius:14px;margin:14px 0 2px;position:relative
+}
+.tabs button{
+  flex:1 1 0;appearance:none;border:0;background:transparent;color:#d7e6e3;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:700;padding:9px 6px;border-radius:11px;transition:.18s
+}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--emerald);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tabs button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* ---------- layout ---------- */
+main{padding:16px 14px 0}
+.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px 10px;margin-bottom:14px}
+.card-t{font-size:13px;font-weight:700;color:var(--emerald);letter-spacing:.01em}
+
+/* day head */
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 4px 12px}
+.dayhead .kicker{display:block;font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.dayhead h2{font-size:22px;font-weight:700;line-height:1.25;margin:1px 0 0}
+.dayhead .sub{font-size:12px;color:var(--ink2)}
+.chip-count{
+  flex:0 0 auto;text-align:center;background:var(--goldsoft);border:1px solid #eeddba;border-radius:12px;
+  padding:5px 11px;line-height:1.2
+}
+.chip-count b{display:block;font-size:17px;font-weight:700;color:#8a6524}
+.chip-count span{font-size:10px;color:#9a7a41}
+
+/* lessons */
+.lessons{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}
+.lesson{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#fff,#fdfbf6);
+  border:1px solid var(--hair);border-inline-start:4px solid var(--c);
+  border-radius:12px;padding:9px 11px
+}
+.lesson.is-now{background:linear-gradient(180deg,#fffdf4,#fdf6e6);border-color:#eed9a8;border-inline-start-color:var(--c)}
+.lesson time{font-size:12.5px;font-weight:700;color:var(--c);white-space:nowrap;letter-spacing:.01em}
+.lesson b{font-size:13.5px;font-weight:600}
+.l-chip{
+  font-size:10px;font-weight:700;line-height:1.6;white-space:nowrap;justify-self:start;
+  color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);
+  border:1px solid color-mix(in srgb,var(--c) 20%,#fff);border-radius:999px;padding:1.5px 8px
+}
+.l-chip.now{background:var(--gold);border-color:var(--gold);color:#fff}
+.nowdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(176,132,47,.15)}
+
+/* plan blocks */
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.plan-sum{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.plan-sum b{color:var(--emerald)}
+.bar{height:7px;border-radius:999px;background:#efe9dc;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--emerald2),var(--emerald));transition:width .35s cubic-bezier(.2,.7,.3,1)}
+.bar-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink3);margin:6px 0 4px}
+
+.blocks{margin-top:6px}
+.block{
+  display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;
+  padding:11px 2px 11px 0;border-top:1px solid var(--hair)
+}
+.block:first-child{border-top:0}
+.block.now{background:linear-gradient(90deg,rgba(232,200,138,.14),transparent);border-radius:10px}
+.chk{
+  width:24px;height:24px;margin-top:1px;padding:0;flex:0 0 auto;cursor:pointer;
+  border-radius:8px;border:1.6px solid #cfd6d2;background:#fff;color:#fff;
+  font-size:13px;line-height:1;display:grid;place-items:center;font-family:inherit;
+  transition:background .15s,border-color .15s,transform .1s
+}
+.chk:active{transform:scale(.92)}
+.chk[aria-checked="true"]{background:var(--emerald);border-color:var(--emerald)}
+.chk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.b-body{min-width:0}
+.b-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:1px}
+.b-time{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{
+  font-size:9.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;line-height:1.5;
+  background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 22%,#fff)
+}
+.tag.nowtag{background:var(--gold);border-color:var(--gold);color:#fff}
+.b-title{font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+.b-note{font-size:11.5px;line-height:1.6;color:var(--ink2);margin-top:1px}
+.block.done .b-title{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+.block.done .b-note,.block.done .b-time{color:#a9b0ac}
+
+.empty{padding:14px 2px;font-size:12.5px;color:var(--ink2)}
+.nextday{font-size:11.5px;color:var(--ink3);padding:2px 6px 6px;text-align:center}
+.nextday b{color:var(--ink2);font-weight:700}
+
+/* week view */
+.weekhead{padding:2px 4px 10px}
+.weekhead h2{font-size:20px;font-weight:700}
+.weekhead p{font-size:11.5px;color:var(--ink2)}
+.wday{background:var(--card);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 13px;margin-bottom:11px}
+.wday.today{border-color:#e6cf9c;box-shadow:0 8px 22px rgba(176,132,47,.14)}
+.wday-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wday-name{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.wday-badge{font-size:9.5px;font-weight:700;background:var(--gold);color:#fff;border-radius:999px;padding:1px 8px}
+.wday-date{font-size:11px;color:var(--ink3)}
+.wday-meta{font-size:10.5px;color:var(--ink2);margin-top:2px}
+.wlessons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wl{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+  background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 20%,#fff);
+  color:var(--c);border-radius:9px;padding:3px 8px
+}
+.wl i{width:6px;height:6px;border-radius:50%;background:var(--c);display:block}
+.wday details{margin-top:8px;border-top:1px dashed var(--hair);padding-top:7px}
+.wday summary{font-size:11px;font-weight:700;color:var(--emerald);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+.wday summary::-webkit-details-marker{display:none}
+.wday summary::before{content:"+";font-size:13px;line-height:1;color:var(--gold);font-weight:700}
+.wday details[open] summary::before{content:"–"}
+.wblocks{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.wb{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.wb span:first-child{font-weight:700;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:10.5px;padding-top:1px}
+
+/* footer */
+footer{padding:6px 18px 0;text-align:center;font-size:10.5px;line-height:1.8;color:var(--ink3)}
+footer b{color:var(--ink2)}
+.hint{margin-top:4px}
+
+@media (min-width:560px){
+  body{font-size:15.5px}
+  .hero{padding:24px 22px 18px}
+  .hero h1{font-size:30px}
+  main{padding:18px 18px 0}
+  .card{padding:16px 18px 12px}
+  .block{padding:12px 2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="topbar" aria-hidden="true"><span id="topbarFill"></span></div>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="sign">
+      <span class="mark">EO</span>
+      <span class="sign-txt"><b>Eng.Omar</b><span>جدول الأسبوع · الترم الأول</span></span>
+    </div>
+    <span class="tz">بتوقيت القاهرة</span>
+  </div>
+  <h1 id="heroTitle">النهاردة <em id="heroDay">—</em></h1>
+  <p class="hero-date" id="heroDate"></p>
+  <div class="tabs" role="tablist" aria-label="عرض الجدول">
+    <button id="tabToday" role="tab" aria-selected="true" aria-controls="view-today">النهاردة</button>
+    <button id="tabWeek" role="tab" aria-selected="false" aria-controls="view-week">الأسبوع كله</button>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="view-today" role="tabpanel" aria-labelledby="tabToday">
+    <section class="card">
+      <div class="plan-head">
+        <h3 class="card-t">دروس النهاردة</h3>
+        <span class="plan-sum"><b id="lessonCount">0</b> دروس</span>
+      </div>
+      <ul class="lessons" id="lessonList"></ul>
+    </section>
+
+    <section class="card">
+      <div class="plan-head">
+        <h3 class="card-t">خطة المذاكرة</h3>
+        <span class="plan-sum" id="planSum"></span>
+      </div>
+      <div class="bar"><span id="barFill"></span></div>
+      <div class="bar-lbl"><span id="barLeft">لسه ما بدأتش</span><span id="barRight"></span></div>
+      <ul class="blocks" id="blockList"></ul>
+    </section>
+
+    <p class="nextday" id="nextday"></p>
+  </section>
+
+  <section class="view" id="view-week" role="tabpanel" aria-labelledby="tabWeek" hidden>
+    <div id="weekList"></div>
+  </section>
+</main>
+
+<footer>
+  <div>علاماتك بتتحفظ على جهازك لوحده — مفيش حساب ولا نت لازم.</div>
+  <div class="hint">المواعيد كلها بتوقيت القاهرة. لتعديل أي موعد: <b>مصفوفة SCHEDULE</b> فوق في الكود.</div>
+</footer>
+
+<script>
+/* =====================================================================
+   الإعدادات — عدّل من هنا بس
+   days: sat sun mon tue wed thu fri
+   lessons[].at  = ميعاد الدرس 24 ساعة "17:00"
+   blocks[]      = بلوكات المذاكرة حوالين الدرس (from / to)
+   kind: review | prep | drill | light
+   ===================================================================== */
+const SCHEDULE = {
+  timezone: 'Africa/Cairo',
+  subjects: {
+    ar:   { name: 'عربي',    color: '#b07d2b' },
+    en:   { name: 'إنجليزي', color: '#17756c' },
+    hist: { name: 'تاريخ',   color: '#2f5480' },
+    prog: { name: 'برمجة',   color: '#6d4f96' }
+  },
+  kinds: { review: 'مراجعة', prep: 'تحضير', drill: 'تثبيت', light: 'خفيف' },
+  days: {
+    sat: {
+      name: 'السبت',
+      lessons: [
+        { at: '17:00', subject: 'prog', title: 'درس البرمجة' }
+      ],
+      blocks: [
+        { from: '14:30', to: '15:15', subject: 'hist', kind: 'review', title: 'مراجعة درس التاريخ (الجمعة)', note: 'اقرا العناوين والأسئلة اللي أخدتها امبارح' },
+        { from: '15:15', to: '16:15', subject: 'ar',   kind: 'review', title: 'مراجعة درس العربي (الجمعة)', note: 'الدرس + الأسئلة اللي حليتها' },
+        { from: '16:15', to: '16:50', subject: 'prog', kind: 'prep',   title: 'تحضير للبرمجة', note: 'افتح كود الدرس اللي فات وشوفه تاني' },
+        { from: '19:00', to: '20:00', subject: 'prog', kind: 'drill',  title: 'تثبيت البرمجة', note: 'اكتب كود الدرس بإيدك من غير ما تبص' },
+        { from: '20:00', to: '20:30', subject: 'en',   kind: 'light',  title: 'إنجليزي خفيف', note: 'كلمات وقواعد سريعة' }
+      ]
+    },
+    sun: {
+      name: 'الأحد',
+      lessons: [
+        { at: '15:00', subject: 'ar', title: 'درس العربي' }
+      ],
+      blocks: [
+        { from: '12:30', to: '13:15', subject: 'prog', kind: 'review', title: 'مراجعة درس البرمجة (السبت)', note: 'راجع الكود اللي كتبته امبارح' },
+        { from: '13:15', to: '14:15', subject: 'prog', kind: 'drill',  title: 'تمارين برمجة', note: 'حل مسألتين على الدرس' },
+        { from: '14:15', to: '14:50', subject: 'ar',   kind: 'prep',   title: 'تحضير للعربي', note: 'اقرا نص الدرس قبل ما تروح' },
+        { from: '17:00', to: '18:00', subject: 'ar',   kind: 'drill',  title: 'تثبيت العربي', note: 'حل أسئلة الدرس' },
+        { from: '18:00', to: '18:30', subject: 'en',   kind: 'light',  title: 'إنجليزي خفيف', note: 'كلمات جديدة' }
+      ]
+    },
+    mon: {
+      name: 'الاتنين',
+      lessons: [
+        { at: '13:00', subject: 'en',   title: 'درس إنجليزي' },
+        { at: '14:00', subject: 'en',   title: 'درس إنجليزي (تاني)' },
+        { at: '17:00', subject: 'hist', title: 'درس تاريخ' }
+      ],
+      blocks: [
+        { from: '11:30', to: '12:15', subject: 'ar',   kind: 'review', title: 'مراجعة درس العربي (الأحد)', note: 'الأسئلة اللي حليتها امبارح' },
+        { from: '15:15', to: '16:00', subject: 'en',   kind: 'drill',  title: 'تثبيت الإنجليزي', note: 'كلمات الدرسين + القاعدة' },
+        { from: '19:00', to: '19:45', subject: 'hist', kind: 'drill',  title: 'تثبيت التاريخ', note: 'أسئلة سريعة على الدرس' },
+        { from: '19:45', to: '20:15', subject: 'en',   kind: 'light',  title: 'كلمات إنجليزي', note: 'مراجعة سريعة قبل ما تنام' }
+      ]
+    },
+    tue: {
+      name: 'الثلاثاء',
+      lessons: [
+        { at: '17:00', subject: 'ar', title: 'درس العربي' }
+      ],
+      blocks: [
+        { from: '13:30', to: '14:15', subject: 'en',   kind: 'review', title: 'مراجعة دروس الإنجليزي (الاتنين)', note: 'راجع الدرسين مع بعض' },
+        { from: '14:15', to: '15:15', subject: 'en',   kind: 'drill',  title: 'تمارين إنجليزي', note: 'تدريبات على اللي أخدته' },
+        { from: '15:15', to: '15:50', subject: 'hist', kind: 'review', title: 'مراجعة درس التاريخ (الاتنين)', note: 'العناوين والتواريخ المهمة' },
+        { from: '16:15', to: '16:50', subject: 'ar',   kind: 'prep',   title: 'تحضير للعربي', note: 'نظرة سريعة على الدرس' },
+        { from: '19:00', to: '20:00', subject: 'ar',   kind: 'drill',  title: 'تثبيت العربي', note: 'حل أسئلة الدرس' },
+        { from: '20:00', to: '20:30', subject: 'prog', kind: 'light',  title: 'برمجة خفيفة', note: 'راجع الكود اللي كتبته' }
+      ]
+    },
+    wed: {
+      name: 'الأربعاء',
+      lessons: [
+        { at: '13:00', subject: 'en',   title: 'درس إنجليزي' },
+        { at: '14:00', subject: 'prog', title: 'درس برمجة' },
+        { at: '17:00', subject: 'hist', title: 'درس تاريخ' }
+      ],
+      blocks: [
+        { from: '11:30', to: '12:15', subject: 'ar',   kind: 'review', title: 'مراجعة درس العربي (الثلاثاء)', note: 'الأسئلة + النص' },
+        { from: '15:30', to: '16:15', subject: 'en',   kind: 'drill',  title: 'تثبيت الإنجليزي', note: 'كلمات وقواعد الدرس' },
+        { from: '19:00', to: '19:45', subject: 'hist', kind: 'drill',  title: 'تثبيت التاريخ', note: 'أسئلة على الدرس' },
+        { from: '19:45', to: '20:15', subject: 'prog', kind: 'light',  title: 'راجع كود البرمجة', note: 'افهم كل سطر كتبته' }
+      ]
+    },
+    thu: {
+      name: 'الخميس',
+      lessons: [
+        { at: '18:00', subject: 'hist', title: 'درس تاريخ' }
+      ],
+      blocks: [
+        { from: '13:00', to: '13:45', subject: 'en',   kind: 'review', title: 'مراجعة إنجليزي (الأربعاء)', note: 'كلمات + القاعدة' },
+        { from: '13:45', to: '14:30', subject: 'prog', kind: 'review', title: 'مراجعة برمجة (الأربعاء)', note: 'اقرا الكود تاني' },
+        { from: '14:30', to: '15:15', subject: 'hist', kind: 'review', title: 'مراجعة تاريخ (الأربعاء)', note: 'العناوين والتواريخ' },
+        { from: '15:15', to: '16:00', subject: 'en',   kind: 'drill',  title: 'تمارين إنجليزي', note: 'تدريب على الدرسين' },
+        { from: '17:00', to: '17:45', subject: 'hist', kind: 'prep',   title: 'تحضير للتاريخ', note: 'نظرة على درس النهاردة' },
+        { from: '19:45', to: '20:45', subject: 'hist', kind: 'drill',  title: 'تثبيت التاريخ', note: 'حل أسئلة الدرس كاملة' }
+      ]
+    },
+    fri: {
+      name: 'الجمعة',
+      lessons: [
+        { at: '09:00', subject: 'en',   title: 'درس إنجليزي' },
+        { at: '13:30', subject: 'hist', title: 'درس تاريخ' },
+        { at: '16:00', subject: 'ar',   title: 'درس عربي' }
+      ],
+      blocks: [
+        { from: '08:00', to: '08:45', subject: 'hist', kind: 'review', title: 'مراجعة تاريخ (الخميس)', note: 'راجع قبل درس النهاردة' },
+        { from: '10:15', to: '11:00', subject: 'en',   kind: 'drill',  title: 'تثبيت الإنجليزي', note: 'كلمات الدرس' },
+        { from: '11:15', to: '11:45', subject: 'prog', kind: 'light',  title: 'برمجة خفيفة', note: 'راجع الكود' },
+        { from: '15:00', to: '15:40', subject: 'hist', kind: 'drill',  title: 'تثبيت التاريخ', note: 'أسئلة على الدرس' },
+        { from: '17:30', to: '18:00', subject: 'ar',   kind: 'light',  title: 'مراجعة العربي', note: 'النص والأسئلة' }
+      ]
+    }
+  }
+};
+
+/* ===================== الكود ===================== */
+const DAY_KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
+const STORE = 'lgplan.v1';
+const $ = id => document.getElementById(id);
+
+function toMin(t){ const [h,m] = t.split(':').map(Number); return h*60+m; }
+function fmt(t){
+  const [h,m] = t.split(':').map(Number);
+  const suf = h < 12 ? 'ص' : 'م';
+  let hh = h % 12; if (hh === 0) hh = 12;
+  return hh + ':' + String(m).padStart(2,'0') + ' ' + suf;
+}
+function fmtRange(a,b){ return '<bdi>' + fmt(a) + '</bdi> – <bdi>' + fmt(b) + '</bdi>'; }
+function dur(min){
+  if (min < 60) return min + ' د';
+  const h = Math.floor(min/60), m = min%60;
+  return m ? h + 'س ' + m + 'د' : h + ' ساعة';
+}
+function iso(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function dayKeyOf(d){ return DAY_KEYS[d.getDay()]; }
+const AR_MONTH = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtDate(d){ return d.getDate() + ' ' + AR_MONTH[d.getMonth()]; }
+function fmtDateFull(d){ return SCHEDULE.days[dayKeyOf(d)].name + ' ' + fmtDate(d); }
+
+/* أول يوم في الأسبوع = السبت */
+function weekStart(d){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const back = (x.getDay() + 1) % 7; /* sat=6 ->0, sun=0 ->1 */
+  x.setDate(x.getDate() - back);
+  return x;
+}
+
+let marks = load();
+function load(){
+  try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ return {}; }
+}
+function save(){
+  try {
+    const keys = Object.keys(marks);
+    if (keys.length > 400){
+      const cutoff = iso(new Date(Date.now() - 30*864e5));
+      keys.forEach(k => { if (k.slice(0,10) < cutoff) delete marks[k]; });
+    }
+    localStorage.setItem(STORE, JSON.stringify(marks));
+  } catch(e){}
+}
+function keyFor(dateISO, dk, i){ return dateISO + '|' + dk + '|' + i; }
+
+/* ---------- render: today ---------- */
+let todayDate = new Date();
+let todayKey = dayKeyOf(todayDate);
+let todayISO = iso(todayDate);
+
+function renderToday(){
+  const day = SCHEDULE.days[todayKey];
+  const nowMin = new Date().getHours()*60 + new Date().getMinutes();
+
+  $('heroDay').textContent = day.name;
+  const dayMin = day.blocks.reduce((a,b) => a + (toMin(b.to) - toMin(b.from)), 0);
+  $('heroDate').textContent = fmtDate(todayDate) + ' · ' + day.lessons.length + ' دروس · مذاكرة ≈ ' + dur(dayMin);
+  $('lessonCount').textContent = day.lessons.length;
+
+  /* دروس */
+  const ll = $('lessonList');
+  ll.innerHTML = '';
+  if (!day.lessons.length){
+    ll.innerHTML = '<li class="empty">مفيش دروس النهاردة — يوم مذاكرة بس.</li>';
+  } else {
+    day.lessons.forEach((les, i) => {
+      const isNow = nowMin >= toMin(les.at) && nowMin < toMin(les.at) + 90;
+      const sub = SCHEDULE.subjects[les.subject];
+      const li = document.createElement('li');
+      li.className = 'lesson' + (isNow ? ' is-now' : '');
+      li.style.setProperty('--c', sub.color);
+      li.innerHTML =
+        '<time>' + fmt(les.at) + '</time>' +
+        '<b>' + les.title + '</b>' +
+        '<span class="l-chip' + (isNow ? ' now' : '') + '" style="--c:' + sub.color + '">' +
+          (isNow ? 'جاري دلوقتي' : sub.name) + '</span>';
+      ll.appendChild(li);
+    });
+  }
+
+  /* بلوكات المذاكرة */
+  const bl = $('blockList');
+  bl.innerHTML = '';
+  let done = 0;
+  day.blocks.forEach((b, i) => {
+    const k = keyFor(todayISO, todayKey, i);
+    const isDone = !!marks[k];
+    if (isDone) done++;
+    const sub = SCHEDULE.subjects[b.subject];
+    const nowBlock = !isDone && nowMin >= toMin(b.from) && nowMin < toMin(b.to);
+    const li = document.createElement('li');
+    li.className = 'block' + (isDone ? ' done' : '') + (nowBlock ? ' now' : '');
+    li.style.setProperty('--c', sub.color);
+    li.innerHTML =
+      '<button class="chk" type="button" role="checkbox" aria-checked="' + isDone + '" aria-label="' + b.title + '">✓</button>' +
+      '<div class="b-body">' +
+        '<div class="b-top">' +
+          '<span class="b-time">' + fmtRange(b.from, b.to) + '</span>' +
+          '<span class="tag">' + SCHEDULE.kinds[b.kind] + '</span>' +
+          (nowBlock ? '<span class="tag nowtag">دلوقتي</span>' : '') +
+          '<span class="tag" style="--c:' + sub.color + '">' + sub.name + '</span>' +
+        '</div>' +
+        '<p class="b-title">' + b.title + '</p>' +
+        (b.note ? '<p class="b-note">' + b.note + '</p>' : '') +
+      '</div>';
+    const btn = li.querySelector('.chk');
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!on));
+      li.classList.toggle('done', !on);
+      if (!on) marks[k] = 1; else delete marks[k];
+      save();
+      paintProgress();
+      if (on) { /* رجّع الشكل */ }
+    });
+    bl.appendChild(li);
+  });
+
+  const total = day.blocks.length;
+  const sumMin = day.blocks.reduce((a,b) => a + (toMin(b.to) - toMin(b.from)), 0);
+  $('planSum').innerHTML = '<b>' + done + '</b> من ' + total;
+  $('barRight').textContent = 'مذاكرة ≈ ' + dur(sumMin);
+  paintProgress(done, total);
+
+  /* بكرة */
+  const tom = new Date(todayDate.getTime() + 864e5);
+  const tday = SCHEDULE.days[dayKeyOf(tom)];
+  const tl = tday.lessons[0];
+  $('nextday').innerHTML = tl
+    ? 'بكرة <b>' + tday.name + '</b> · ' + tl.title + ' ' + fmt(tl.at)
+    : 'بكرة <b>' + tday.name + '</b> · مفيش دروس';
+}
+
+function paintProgress(done, total){
+  if (done === undefined){
+    const day = SCHEDULE.days[todayKey];
+    done = 0;
+    day.blocks.forEach((b,i) => { if (marks[keyFor(todayISO, todayKey, i)]) done++; });
+    total = day.blocks.length;
+    $('planSum').innerHTML = '<b>' + done + '</b> من ' + total;
+  }
+  const pct = total ? Math.round(done / total * 100) : 0;
+  $('barFill').style.width = pct + '%';
+  $('topbarFill').style.width = pct + '%';
+  $('barLeft').textContent = done === 0 ? 'لسه ما بدأتش'
+    : done === total ? 'خلصت النهاردة 🎉'
+    : 'فاضل ' + (total - done) + ' بند';
+}
+
+function todayDone(){
+  const day = SCHEDULE.days[todayKey];
+  let n = 0;
+  day.blocks.forEach((b,i) => { if (marks[keyFor(todayISO, todayKey, i)]) n++; });
+  return n;
+}
+
+/* ---------- render: week ---------- */
+function renderWeek(){
+  const start = weekStart(todayDate);
+  const box = $('weekList');
+  box.innerHTML = '';
+  for (let i = 0; i < 7; i++){
+    const d = new Date(start.getTime() + i*864e5);
+    const dk = dayKeyOf(d);
+    const day = SCHEDULE.days[dk];
+    const isToday = iso(d) === todayISO;
+    const sumMin = day.blocks.reduce((a,b) => a + (toMin(b.to) - toMin(b.from)), 0);
+
+    const el = document.createElement('section');
+    el.className = 'wday' + (isToday ? ' today' : '');
+    el.innerHTML =
+      '<div class="wday-top">' +
+        '<span class="wday-name">' + day.name + (isToday ? '<span class="wday-badge">النهاردة</span>' : '') + '</span>' +
+        '<span class="wday-date">' + fmtDate(d) + '</span>' +
+      '</div>' +
+      '<p class="wday-meta">' + day.lessons.length + ' دروس · مذاكرة ≈ ' + dur(sumMin) +
+        (isToday ? ' · خلصت ' + todayDone() + ' من ' + day.blocks.length : '') + '</p>' +
+      '<div class="wlessons">' + day.lessons.map(l =>
+        '<span class="wl" style="--c:' + SCHEDULE.subjects[l.subject].color + '"><i></i>' + SCHEDULE.subjects[l.subject].name + ' · ' + fmt(l.at) + '</span>'
+      ).join('') + '</div>' +
+      '<details><summary>بلوكات المذاكرة</summary><div class="wblocks">' +
+        day.blocks.map(b =>
+          '<div class="wb"><span>' + fmtRange(b.from, b.to) + '</span><span>' + b.title + '</span></div>'
+        ).join('') +
+      '</div></details>';
+    box.appendChild(el);
+  }
+}
+
+/* ---------- tabs ---------- */
+function showTab(which){
+  const t = which === 'week';
+  $('tabToday').setAttribute('aria-selected', String(!t));
+  $('tabWeek').setAttribute('aria-selected', String(t));
+  $('view-today').hidden = t;
+  $('view-week').hidden = !t;
+  if (t) renderWeek();
+  const day = SCHEDULE.days[todayKey];
+  const start = weekStart(todayDate);
+  const end = new Date(start.getTime() + 6*864e5);
+  $('heroTitle').innerHTML = t
+    ? 'الأسبوع <em>كله</em>'
+    : 'النهاردة <em>' + day.name + '</em>';
+  if (t){
+    $('heroDate').textContent = 'من ' + fmtDate(start) + ' لـ ' + fmtDate(end) + ' · 14 درس في الأسبوع';
+  } else {
+    const dayMin = day.blocks.reduce((a,b) => a + (toMin(b.to) - toMin(b.from)), 0);
+    $('heroDate').textContent = fmtDate(todayDate) + ' · ' + day.lessons.length + ' دروس · مذاكرة ≈ ' + dur(dayMin);
+  }
+  if (!window.__initTab) window.__initTab = true;
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('tabToday').addEventListener('click', () => showTab('today'));
+$('tabWeek').addEventListener('click', () => showTab('week'));
+
+/* ---------- init ---------- */
+renderToday();
+paintProgress();
+renderWeek();
+if (location.hash === '#week') showTab('week');
+</script>
+</body>
+</html>
